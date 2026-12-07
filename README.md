@@ -1,48 +1,45 @@
 # DocuMind AI
 
-**Your AI-powered PDF study assistant.**
+**A local AI-powered study assistant that lets you chat with your PDF documents.**
 
-DocuMind AI is a local Retrieval-Augmented Generation (RAG) application that allows users to upload PDF documents, ask questions about their content, and receive answers based on the information found in those documents.
+DocuMind AI is a Retrieval-Augmented Generation (RAG) application that helps students understand, explore, and compare their course materials using artificial intelligence.
 
-The application uses FAISS for document retrieval and a locally running Ollama model to generate answers.
+Instead of searching through long PDF files manually, users can upload their documents and ask questions about their content. The application retrieves relevant information and generates answers using a locally running language model through Ollama.
 
 ## Features
 
-- Upload multiple PDF documents.
-- Extract and process PDF text.
-- Split documents into smaller text chunks.
-- Convert text into vector embeddings.
-- Store and search embeddings using FAISS.
-- Ask questions about uploaded documents.
-- Compare information across multiple PDFs.
-- Select a specific document or search across all uploaded documents.
-- Display source document names and page numbers.
-- Handle follow-up questions using conversation history.
-- Generate answers locally using Ollama.
+- **Multiple PDF Uploads:** Upload and work with several PDF documents.
+- **Document Selection:** Ask questions about all uploaded documents or select a specific document.
+- **Question Answering:** Ask natural-language questions about your course materials.
+- **Document Comparison:** Compare information from multiple documents.
+- **Source References:** Display the document name and page number where relevant information was found.
+- **Conversation History:** Ask follow-up questions while maintaining conversational context.
+- **Local AI Processing:** Use Ollama to generate answers locally.
 
 ## Technologies Used
 
-- Python
-- Streamlit
-- PyMuPDF
-- FAISS
-- Sentence Transformers
-- NumPy
-- Ollama
-- Qwen 3.5 (4B)
+- **Python** – Main programming language.
+- **Streamlit** – Web application interface.
+- **PyMuPDF** – PDF text extraction.
+- **FAISS** – Vector similarity search and document retrieval.
+- **Sentence Transformers** – Text embeddings.
+- **NumPy** – Numerical operations.
+- **Requests** – Communication with Ollama.
+- **Ollama** – Local language model execution.
+- **Qwen 3.5 (4B)** – Language model used for answer generation.
 
 ## How It Works
 
 DocuMind AI follows a Retrieval-Augmented Generation (RAG) workflow:
 
-1. **Upload:** The user uploads one or more PDF documents.
-2. **Extraction:** PyMuPDF extracts text from the PDFs.
-3. **Chunking:** The extracted text is divided into smaller chunks.
-4. **Embedding:** Sentence Transformers converts each chunk into a numerical vector.
-5. **Indexing:** FAISS stores the vectors for similarity search.
-6. **Retrieval:** When the user asks a question, FAISS retrieves relevant chunks.
-7. **Generation:** The retrieved information and recent conversation history are sent to the local Ollama model.
-8. **Answer:** The model generates an answer based on the retrieved context, with source references.
+1. **PDF Upload:** The user uploads one or more PDF documents.
+2. **Text Extraction:** PyMuPDF extracts text from the uploaded PDFs.
+3. **Text Chunking:** The extracted text is divided into smaller chunks while preserving page information.
+4. **Embedding Generation:** Sentence Transformers converts the text chunks into numerical vectors.
+5. **Vector Storage:** FAISS stores and indexes the vectors for efficient similarity search.
+6. **Information Retrieval:** When a user asks a question, the application retrieves the most relevant chunks.
+7. **Answer Generation:** The retrieved information is sent to the local language model through Ollama.
+8. **Source Display:** The application displays the answer along with the document and page references.
 
 ## Project Structure
 
@@ -51,94 +48,118 @@ documind-ai/
 │
 ├── tests/
 │   ├── conftest.py
-│   ├── test_pdf.py
+│   ├── test_pdf_processor.py
 │   └── test_rag.py
 │
 ├── app.py
-├── rag.py
 ├── pdf_processor.py
+├── rag.py
 ├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
 
-## Installation
+### Main Files
 
-### 1. Clone the repository
+- `app.py`: Streamlit application interface.
+- `pdf_processor.py`: PDF text extraction and text chunking.
+- `rag.py`: Embedding generation, FAISS retrieval, and answer generation.
+- `requirements.txt`: Python project dependencies.
+- `tests/`: Automated tests for PDF processing and RAG functionality.
+
+## Installation and Setup
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/nour-cs58/documind-ai.git
 cd documind-ai
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-### 3. Activate the environment
-
-Windows PowerShell:
+Activate it on Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### 4. Install dependencies
+If PowerShell blocks script execution, run:
 
-```bash
-pip install -r requirements.txt
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 
-### 5. Install Ollama
+Then activate the environment again.
+
+### 3. Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Install and Run Ollama
 
 Download Ollama from:
 
 https://ollama.com/
 
-Pull the required model:
+Pull the model:
 
 ```bash
 ollama pull qwen3.5:4b
 ```
 
-The Sentence Transformers embedding model (`all-MiniLM-L6-v2`) is downloaded automatically the first time it is needed.
+Make sure Ollama is running before using the application.
 
-### 6. Run the application
+The embedding model `all-MiniLM-L6-v2` is downloaded automatically when needed.
+
+### 5. Run the Application
 
 ```bash
 streamlit run app.py
 ```
 
+The application will open in your browser.
+
 ## Running Tests
 
-Install pytest:
+To run the automated tests:
 
 ```bash
 python -m pip install pytest
-```
-
-Run the automated tests:
-
-```bash
 python -m pytest -v
 ```
 
-## Important Notes
+The tests use mocked embedding and language-model components to test application logic without requiring actual AI model inference.
 
-- Ollama must be installed and running locally.
-- The application uses local models for answering questions.
-- The first run may download the Sentence Transformers embedding model.
-- PDF files should contain extractable text. Scanned PDFs requiring OCR are not currently supported.
+## Limitations
+
+- The application currently supports PDF documents.
+- Scanned PDFs containing images rather than selectable text are not supported because OCR is not implemented.
+- Answer quality depends on the relevance of retrieved information and the language model.
+- Ollama must be installed and running to generate answers.
 
 ## Future Improvements
 
-- Improve document retrieval accuracy.
-- Support more document formats.
-- Improve the user interface.
-- Add document management features.
+- Improve retrieval accuracy.
+- Add support for more document formats.
+- Add OCR support for scanned documents.
+- Improve document management.
+- Enhance the user interface.
 
 ## Author
 
-Developed as a personal AI project to explore Retrieval-Augmented Generation, semantic search, and local language models.
+**Nour Elhouda Kerdja**
+
+AI and Machine Learning Student
+
+GitHub: https://github.com/nour-cs58
+
+---
+
+*DocuMind AI – Making studying and exploring documents easier with local AI.*
